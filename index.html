@@ -1,0 +1,71 @@
+<body style="background:#050508;color:#fff;font-family:sans-serif;padding:15px;">
+    <!-- ШАПКА И ПЛЕЕР PLAYGROUND BLACK -->
+    <div style="background:#0d0e12;padding:15px;border-radius:10px;border:1px solid #1a1c23;display:flex;justify-content:space-between;align-items:center;">
+        <div><b style="font-size:22px;color:#ff3333;text-transform:uppercase;letter-spacing:1px;">PlayGround Black</b><br><small style="color:#555;">by Keeper Bro Studio</small></div>
+        <audio id="ms" loop src="https://soundhelix.com"></audio>
+        <button onclick="a=document.getElementById('ms');a.paused?(a.play(),this.textContent='ПАУЗА'):(a.pause(),this.textContent='БИТ')" style="background:#1a1c23;color:#ff3333;border:1px solid #ff3333;padding:10px 20px;border-radius:5px;cursor:pointer;font-weight:bold;text-transform:uppercase;">БИТ</button>
+    </div>
+
+    <!-- НАШ ОБНОВЛЕННЫЙ ГИМН ПРО КАПИТАНА -->
+    <marquee style="background:#0d0e12;color:#ff3333;padding:10px;border-radius:5px;margin:15px 0;font-weight:bold;font-size:14px;border-left:3px solid #ff3333;">
+        Клик-клик, файлы плавно летят по местам... PlayGround Black открывает дорогу мечтам. Пока полоса загрузки ползет не спеша... В этом легком бите отдыхает душа. • Код компилится тихо, проценты растут... Здесь уютный софт и правильный mood. Пара секунд — и всё будет готово к труду... Ловим этот чилл прямо здесь, на ходу. • Никаких багов, чистый и ровный полет... Эта музыка в фоне плавно ведет. Установка завершена, нажимай на «старт»... PlayGround Black в деле, включаем азарт! • КАПИТАН У РУЛЯ КОРАБЛЯ, СКВОЗЬ ШТОРМА И БАГИ ЛЕТИТ НАШ РЕЛИЗ! KEEPER BRO STUDIO — ПРАВИТ ЮЗЕР В СЕРДЦАХ, ПИРАТСКИЙ ФЛАГ ПОДНЯТ, КАЧАЕМ ДО ДНА! 🏴‍☠️🔥
+    </marquee>
+
+    <!-- КНОПКИ НАВИГАЦИИ -->
+    <div style="margin-bottom:15px;">
+        <button onclick="sh('l','p')" style="background:#ff3333;color:#000;border:none;padding:8px 15px;border-radius:5px;font-weight:bold;cursor:pointer;text-transform:uppercase;font-size:12px;">📜 Лента</button>
+        <button onclick="sh('p','l')" style="background:#1a1c23;color:#fff;border:none;padding:8px 15px;border-radius:5px;font-weight:bold;cursor:pointer;margin-left:10px;text-transform:uppercase;font-size:12px;">➕ Добавить мод</button>
+    </div>
+
+    <!-- СТРАНИЦА 1: ЛЕНТА МОДОВ -->
+    <div id="l">
+        <input id="sr" oninput="f()" placeholder="Поиск мода на базе..." style="width:100%;max-width:300px;padding:10px;background:#0d0e12;border:1px solid #1a1c23;color:#fff;border-radius:5px;margin-bottom:15px;">
+        <div id="box" style="display:flex;flex-direction:column;gap:15px;"></div>
+    </div>
+
+    <!-- СТРАНИЦА 2: ФОРМА ДОБАВЛЕНИЯ -->
+    <div id="p" style="display:none;background:#0d0e12;padding:20px;border-radius:10px;max-width:400px;border:1px solid #1a1c23;">
+        <input id="t" placeholder="Название мода" style="width:100%;padding:10px;margin-bottom:10px;background:#050508;border:1px solid #1a1c23;color:#fff;border-radius:5px;"><br>
+        <input id="d" placeholder="Описание" style="width:100%;padding:10px;margin-bottom:10px;background:#050508;border:1px solid #1a1c23;color:#fff;border-radius:5px;"><br>
+        <input id="g" placeholder="Прямая ссылка на файл (URL)" style="width:100%;padding:10px;margin-bottom:15px;background:#050508;border:1px solid #1a1c23;color:#fff;border-radius:5px;"><br>
+        <button onclick="add()" style="width:100%;background:#ff3333;color:#000;padding:12px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;text-transform:uppercase;">🚀 ОПУБЛИКОВАТЬ В СЕТЬ BLACK</button>
+    </div>
+
+    <script>
+        // Вшили реальные ссылки на тестовые ZIP-файлы в интернете, чтобы они физически скачивались
+        let db = JSON.parse(localStorage.getItem('kb_black_db')) || [
+            {t:"S.T.A.L.K.E.R. 2: BLACK TRAINER +15", d:"Эксклюзивный взлом от Keeper Bro Studio на бессмертие и спавнер.", g:"https://learningcontainer.com"},
+            {t:"GTA 5: DRIFT EDITION CAR PACK", d:"Секретный пак заряженных японских корчей.", g:"https://file-examples.com"}
+        ];
+        
+        function sh(a,b){document.getElementById(a).style.display='block';document.getElementById(b).style.display='none';}
+        
+        function draw(){
+            localStorage.setItem('kb_black_db', JSON.stringify(db));
+            let b=document.getElementById('box'); b.innerHTML='';
+            db.forEach(m=>{
+                // Атрибут download принудительно заставляет браузер качать файл, а не просто открывать вкладку
+                b.innerHTML+=`<div class="c" style="background:#0d0e12;padding:15px;border-radius:8px;border:1px solid #1a1c23;">
+                    <h3 style="color:#fff;margin-bottom:5px;text-transform:uppercase;font-size:16px;color:#ff3333;">${m.t}</h3><p style="color:#888;font-size:14px;margin-bottom:10px;">${m.d}</p>
+                    <a href="${m.g}" download style="background:#cc0000;color:#fff;padding:6px 12px;text-decoration:none;font-size:13px;border-radius:4px;font-weight:bold;display:inline-block;">📥 СКАЧАТЬ МОД</a>
+                </div>`;
+            });
+        }
+        
+        function add(){
+            let t=document.getElementById('t').value, d=document.getElementById('d').value, g=document.getElementById('g').value;
+            if(!t||!d){alert('Заполните поля!');return;}
+            // Если ссылку не указали, ставим базовый скачиваемый архив-заглушку
+            db.unshift({t:t.toUpperCase(),d:d,g:g||'https://learningcontainer.com'}); 
+            draw();
+            document.getElementById('t').value=document.getElementById('d').value=document.getElementById('g').value='';
+            alert('Мод успешно залит на базу PlayGround Black! 🚀'); sh('l','p');
+        }
+        
+        function f(){
+            let q=document.getElementById('sr').value.toLowerCase();
+            document.querySelectorAll('.c').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';});
+        }
+        draw();
+    </script>
+</body>
